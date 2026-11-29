@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'outputs'
 OUT.mkdir(exist_ok=True)
 
-# 1-4: Image processing, segmentation, descriptors and face detection
 
 def image_lab(path):
     image = cv2.imread(str(path))
@@ -23,7 +22,6 @@ def image_lab(path):
     enhanced = cv2.equalizeHist(gray)
     edges = cv2.Canny(enhanced, 70, 150)
     _, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    # Segment connected foreground regions using the threshold mask.
     mask = 255 - binary if np.mean(binary) > 127 else binary
     _, labels = cv2.connectedComponents(mask)
     segmented = np.uint8((labels * 47) % 255)
@@ -46,8 +44,6 @@ def image_lab(path):
     fig.savefig(OUT / 'image_dashboard.png')
     plt.show()
 
-# 5: YOLO object detection
-
 def detect(path):
     from ultralytics import YOLO
     result = YOLO('yolo11n.pt')(str(path), verbose=False)[0]
@@ -58,8 +54,6 @@ def detect(path):
     cv2.imshow('YOLO detection', frame)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
-
-# 8: OCR (shared by image and video modes)
 
 def ocr(frame):
     exe = os.getenv('TESSERACT_CMD') or shutil.which('tesseract')
@@ -72,8 +66,6 @@ def ocr(frame):
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     _, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     return pytesseract.image_to_string(binary, config='--psm 11').strip()
-
-# 6-7, 9: Motion, optical flow, tracking and live dashboard
 
 def video(source, tracking=False, text=False):
     model = None
