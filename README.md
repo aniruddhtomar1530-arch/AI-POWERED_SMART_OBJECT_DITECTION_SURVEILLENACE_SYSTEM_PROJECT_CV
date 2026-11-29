@@ -1,23 +1,60 @@
-Interactive Python computer-vision & smart-surveillance prototype: nine CV techniques (image processing, YOLO detection, tracking, motion, optical flow, OCR) in one CLI (main.py) with live dashboards and saved artifacts.
+# Computer Vision & Surveillance Pipeline
 
-Computer Vision Pipeline & Surveillance DashboardA modular OpenCV and PyTorch toolkit integrating traditional image processing, feature extraction, deep-learning object detection/tracking, and optical character recognition (OCR).FeaturesImage Laboratory:Standard pre-processing: resizing, grayscale conversion, and histogram equalization.Edge detection via Canny.Otsu automated thresholding and connected component analysis.Feature descriptors: Histogram of Oriented Gradients (HOG) and Local Binary Patterns (LBP).Haar Cascade facial detection.Generates a 3x3 Matplotlib visualization dashboard.Object Detection:Real-time inference using Ultralytics YOLO (yolo11n.pt).Class prediction, confidence scoring, and annotated bounding boxes.Surveillance & Video Analytics:Background subtraction using MOG2 (cv2.createBackgroundSubtractorMOG2).Motion contour localization.Dense optical flow via Gunnar Farnebäck's algorithm mapped to HSV color space.Multi-object tracking with ByteTrack integration.4-panel real-time surveillance dashboard exported to MP4.Optical Character Recognition (OCR):Tesseract OCR engine integration with Otsu binarization preprocessing.Operates on standalone static images or periodically sampled video streams.Directory StructurePlaintext.
+A complete computer vision toolkit and unified 12-panel real-time surveillance dashboard built with OpenCV, scikit-image, Ultralytics YOLO, and Tesseract OCR.
+
+---
+
+## Overview
+
+This repository provides image processing, feature extraction, object detection, motion analysis, tracking, and optical character recognition (OCR) across modular scripts and an all-in-one unified video dashboard.
+
+### Core Capabilities
+
+- **Classical Image Processing:** Grayscale mapping, histogram equalization, Canny edge detection, and Otsu thresholding with connected component segmentation.
+- **Feature Descriptors:** Visualized Histogram of Oriented Gradients (HOG) and Uniform Local Binary Patterns (LBP).
+- **Face & Object Detection:** Haar Cascade frontal face detection and real-time YOLO (`yolo11n.pt`) object localization with confidence scoring.
+- **Motion & Surveillance Analytics:** MOG2 background subtraction with contour filtering, Gunnar Farnebäck dense optical flow (HSV color mapping), and multi-object tracking via ByteTrack.
+- **Optical Character Recognition (OCR):** Tesseract OCR pipeline with Otsu binarization for text recognition from images and periodic video stream sampling.
+
+---
+
+## 12-Panel Real-Time Dashboard
+
+The all-in-one mode downsamples the stream into twelve $480 \times 270$ sub-panels and renders a unified $1920 \times 1080$ analytical canvas:
+
+| Panel | Stream Name | Method / Description |
+| :---: | :--- | :--- |
+| **1** | **Grayscale** | Direct single-channel luminance extraction (`cv2.COLOR_BGR2GRAY`). |
+| **2** | **Histogram Equalized** | Global contrast enhancement via `cv2.equalizeHist`. |
+| **3** | **Canny Edges** | Multi-stage edge detection (thresholds 70 and 150). |
+| **4** | **Otsu Segmentation** | Adaptive thresholding combined with connected components labeling. |
+| **5** | **HOG Descriptors** | Visualized gradient orientations ($16\times16$ cell, $2\times2$ block). |
+| **6** | **Uniform LBP** | Texture descriptor mapping using radius 1 and 8 sampling points. |
+| **7** | **Haar Face Detection** | Multi-scale bounding box detection for frontal human faces. |
+| **8** | **MOG2 Motion** | Moving foreground contour localization with minimum area filtering. |
+| **9** | **Foreground Mask** | Raw binary foreground probability mask output from MOG2. |
+| **10** | **Optical Flow (HSV)** | Dense Farnebäck optical flow mapped to HSV angle and magnitude. |
+| **11** | **YOLO Tracking** | Ultralytics YOLO object detection with persistent ByteTrack tracking. |
+| **12** | **Otsu + OCR Stream** | Periodically sampled text extraction superimposed onto the binary mask. |
+
+---
+
+## Directory Structure
+
+```text
+.
 ├── inputs/
 │   ├── astronaut.jpg
 │   ├── cat.jpg
 │   ├── motion_demo.mp4
 │   └── ocr_sign.png
 ├── outputs/
+│   ├── all_in_one_output.mp4
 │   ├── image_dashboard.png
 │   ├── objects.jpg
 │   ├── processed_video.mp4
 │   ├── ocr.txt
 │   └── video_ocr.txt
+├── all_in_one.py
 ├── main.py
 └── README.md
-Prerequisites & Installation1. System Dependencies (Tesseract OCR)Linux (Ubuntu/Debian):Bashsudo apt-get update
-sudo apt-get install tesseract-ocr
-macOS:Bashbrew install tesseract
-Windows:Download and install the binary from UB-Mannheim.Ensure the install path is C:\Program Files\Tesseract-OCR\tesseract.exe or set the environment variable:DOSsetx TESSERACT_CMD "C:\Program Files\Tesseract-OCR\tesseract.exe"
-2. Python PackagesInstall required dependencies via pip:Bashpip install opencv-python numpy matplotlib scikit-image pytesseract ultralytics
-UsageRun the main execution script:Bashpython main.py
-Menu OptionsOptionModuleDescriptionOutput Artifact1Image LaboratoryRuns filters, descriptors (HOG/LBP), and Haar face detection.outputs/image_dashboard.png2YOLO DetectionDetects objects on an image with confidence scores.outputs/objects.jpg3Video AnalyticsProcesses video/webcam with MOG2, optical flow, tracking, and OCR.outputs/processed_video.mp4outputs/video_ocr.txt4OCRExtracts plain text from an image.outputs/ocr.txt0ExitTerminates execution.—
