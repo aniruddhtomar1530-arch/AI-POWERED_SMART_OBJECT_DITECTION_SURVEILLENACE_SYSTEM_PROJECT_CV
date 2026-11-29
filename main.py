@@ -1,4 +1,3 @@
-from pathlib import Path
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
@@ -6,6 +5,8 @@ from skimage.feature import hog, local_binary_pattern
 import pytesseract
 import shutil
 import os
+from pathlib import Path
+
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'outputs'
